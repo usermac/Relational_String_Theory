@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FMDefaultItems version="1" source="17.0.1" membercount="1">
+<FMDefaultItems version="1.1" source="17.0.1" membercount="1">
 <!-- Relational String Theory version="1" created by Brian Ginn (https://bitbucket.org/usermac/relational-string-theory/src/master/). -->
 <DefaultFields membercount="200">
 <!-- 20180522 - Hard link table start. - Brian -->
@@ -106,7 +106,7 @@
 <!-- 20180521 - Extra internal use only fields end - Brian Ginn -->
 <!-- 20180521 - Data fields begin. For placeholder text, replace field comment with the label you want the end-user to see using FieldComment ( Get ( FileName ) ; GetFieldName ( Self ) )- Brian Ginn -->
 <!-- 20180521 - d21 is the heart of the data. It is considered the main focus for end-user data. d22 and higher are supporting data fields. - Brian Ginn -->
-<Field fieldtype="Normal"     datatype="Text"        name="d21"     comment="Data field (main focus.)"><TagList>#_FMI_1</TagList></Field>
+<Field fieldtype="Normal"     datatype="Text"        name="d21"     comment="Data field (main focus.) Make any field comment an end-user visible field name with Data > Placeholder text > Case(Self="" ; ""; (FieldComment (Get(FileName); GetFieldName (Self))))"><TagList>#_FMI_1</TagList></Field>
 <Field fieldtype="Normal"     datatype="Text"        name="d21log"  comment="20160410 - Is the change log of field d21. - Brian Ginn"><AutoEnter type="Calculated" overwriteExisting="True"><Calculated><Calculation><Text><![CDATA[Let (trigger = d21 ; "@" & Get ( CurrentHostTimestamp ) & "; " & d21 & "; " & Get ( UserName ) & "¶" & Self)]]></Text></Calculation></Calculated></AutoEnter><Storage autoIndex="True" index="None" global="False" maxRepetitions="1"></Storage><TagList primary="True">#_FMI_1</TagList></Field>
 <Field fieldtype="Normal"     datatype="Text"        name="d22"     comment="Data field."><TagList>#_FMI_1</TagList></Field>
 <Field fieldtype="Normal"     datatype="Text"        name="d22log"  comment="20160410 - Is the change log of field d22. - Brian Ginn"><AutoEnter type="Calculated" overwriteExisting="True"><Calculated><Calculation><Text><![CDATA[Let (trigger = d22 ; "@" & Get ( CurrentHostTimestamp ) & "; " & d22 & "; " & Get ( UserName ) & "¶" & Self)]]></Text></Calculation></Calculated></AutoEnter><Storage autoIndex="True" index="None" global="False" maxRepetitions="1"></Storage><TagList primary="True">#_FMI_1</TagList></Field>
