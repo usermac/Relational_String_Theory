@@ -33,3 +33,6 @@ There is a lot I'm leaving off but I wanted to get this out. I've spent the past
 The DefaultFields.xml can be found here: https://bitbucket.org/usermac/relational-string-theory/src/master/
 
 Shields up!  - Brian Ginn
+
++_+_+_+_+_+_+_+_+_+_+_+_+_+
+Introduction video is here: https://vimeo.com/271791959
