@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FMDefaultItems version="1.11" source="17.0.1" membercount="1">
-<!-- Relational String Theory version="1" created by Brian Ginn (https://bitbucket.org/usermac/relational-string-theory/src/master/).  Intro video https://vimeo.com/271791959 -->
+<FMDefaultItems version="1" source="17.0.1" membercount="1">
+<!-- Relational String Theory version="1.11" created by Brian Ginn 
+https://bitbucket.org/usermac/relational-string-theory/src/master/
+Intro video https://vimeo.com/271791959 -->
 <DefaultFields membercount="200">
 <!-- 20180522 - Hard link table start. - Brian -->
 <Field fieldtype="Normal"     datatype="Number"      name="t0"      comment="YYYYMMDD - Is always numeral one in every table. - Brian Ginn"><AutoEnter type="Calculated" prohibitModification="False" overwriteExisting="True" alwaysEvaluate="True"><Calculated><Calculation><Text><![CDATA[1]]></Text></Calculation></Calculated></AutoEnter><TagList>#_FMI_0</TagList></Field>
