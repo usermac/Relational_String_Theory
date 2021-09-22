@@ -6,7 +6,7 @@ Two takeaways. One is table linking and the other is field names. Table linking 
 
 To link two tables. Table 1 (t1) id field is also named t1. It has a unique identifier. If you want to link to another table, simple put the value of table 1's t1 field into the corresponding field t1 of the other table. So if t1 is key field value is 1234 then put 1234 into table 6's t1 field. 
 
-The next issues is end-user field names. I use "dX" for all fields. The "X" is the field number. Using the field's comment and Data Inspector's placeholder with the code "FieldComment (Get(FileName); GetFieldName(Self))."
+The next issues is end-user field names. I use "dX" for all fields. The "X" is the field number. Using the field's comment and Data Inspector's placeholder with the code "FieldComment (Get(FileName); GetFieldName(Self))." Credit HomeBase blog for this gem.
 
 Oh, for the focus of the table I use field d21 and up. So it makes it really easy to know what any table is about just by looking at or above d21. 
 
