@@ -30,7 +30,7 @@ Oh, and my system? It is now trivial to find fields while developing. I admit it
 
 There is a lot I'm leaving off but I wanted to get this out. I've spent the past four days only getting my system into DefaultFields.xml. I hope to have time to properly document. You may use my new system at your own risk. 
 
-The FMDefaultFields.xml can be found here: https://bitbucket.org/usermac/relational-string-theory/src/master/
+The FMDefaultFields.xml can be found here: ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git
 
 Shields up!  - Brian Ginn
 
