@@ -10,11 +10,11 @@ The next issues is end-user field names. I use "dX" for all fields. The "X" is t
 
 Oh, for the focus of the table I use field d21 and up. So it makes it really easy to know what any table is about just by looking at or above d21. 
 
-Some observations about DefaultFields.xml: 
+Some observations about FMDefaultFields.xml:
 
-second tag must be <FMDefaultItems...
+FileMaker 19 and later reads FMDefaultFields.xml. The FileMaker 17 name DefaultFields.xml is ignored. On Mac the file that gets used is /Users/Shared/FileMaker/Shared/FMDefaultFields.xml. On Windows it is C:\ProgramData\FileMaker\Shared\FMDefaultFields.xml. Creating a new table picks it up without quitting FileMaker.
 
-id="xx" is not required 
+The root is <FMDefaultFields version="2.1.0.0" Source="19.0.1" locale="English"> and the fields sit in <ObjectList membercount="200">. Each field has an id.
 
 add comments using standard html comment tags
 
@@ -30,7 +30,7 @@ Oh, and my system? It is now trivial to find fields while developing. I admit it
 
 There is a lot I'm leaving off but I wanted to get this out. I've spent the past four days only getting my system into DefaultFields.xml. I hope to have time to properly document. You may use my new system at your own risk. 
 
-The DefaultFields.xml can be found here: https://bitbucket.org/usermac/relational-string-theory/src/master/
+The FMDefaultFields.xml can be found here: https://bitbucket.org/usermac/relational-string-theory/src/master/
 
 Shields up!  - Brian Ginn
 
