@@ -1,38 +1,88 @@
-May 23, 2018 Louisville, Kentucky, USA. � A new field naming convention that allowed me to create an online order system from scratch in 31 calendar days in late 2017. I call it Relational String Theory (RST). It removes all the old troubles I had experienced in developing such as the clients changing field names, typos, and more importantly�subjective field naming. It handles the linking of tables effortlessly. It is not for the casual drag and drop a spreadsheet onto FileMaker to get field names. It is for the bigger, more thoughtful projects. I've been using and improving it since 2007.
+# Relational String Theory
 
-What's exciting is with FileMaker 17 you can use my system because of the new DefaltFields.xml. 
+Relational String Theory (RST) is a field and table naming convention for Claris FileMaker. Developer names stay short and stable. Human meaning lives beside the name, in a comment, a field annotation, or a display name. The point is that a client rename, a typo, or a subjective label never has to touch the thing scripts, relationships, and agents already use.
 
-Two takeaways. One is table linking and the other is field names. Table linking is the easier of the two and the main reason I created the new system. Instead of guessing, I use the letter "t" to denote "table" and a number "1". So t1 represents table1. Name a table t1 in the define dialog. T1's key field is field t1. All the other tX's are foreign key id's. Table t2's key field name is t2 and so on. (The relationship 's "add a text note" narrative gives the table it's meaning.) Key fields are UUIDnumber but anything you want can be as always done. 
+Brian Ginn has used and revised it since 2007. The 2018 write-up, and the introduction video, are here: https://vimeo.com/271791959
 
-To link two tables. Table 1 (t1) id field is also named t1. It has a unique identifier. If you want to link to another table, simple put the value of table 1's t1 field into the corresponding field t1 of the other table. So if t1 is key field value is 1234 then put 1234 into table 6's t1 field. 
+This repository is the source. The address is `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`.
 
-The next issues is end-user field names. I use "dX" for all fields. The "X" is the field number. Using the field's comment and Data Inspector's placeholder with the code "FieldComment (Get(FileName); GetFieldName(Self))." Credit HomeBase blog for this gem.
+## Names
 
-Oh, for the focus of the table I use field d21 and up. So it makes it really easy to know what any table is about just by looking at or above d21. 
+A table is `tN`. Its primary key field has the same name. Table `t4` stores its own id in field `t4`. A child that points at `t4` stores that id in its own field `t4`. The relationship predicate is `tN.tN = tM.tN`. The graph note is where the table's story goes. Key fields are `Get(UUIDNumber)` when you want that. Any other unique value works.
 
-Some observations about FMDefaultFields.xml:
+`t0` is a field, not a table. It is a number that auto-enters `1`, on every table, for a constant join.
 
-FileMaker 19 and later reads FMDefaultFields.xml. The FileMaker 17 name DefaultFields.xml is ignored. On Mac the file that gets used is /Users/Shared/FileMaker/Shared/FMDefaultFields.xml. On Windows it is C:\ProgramData\FileMaker\Shared\FMDefaultFields.xml. Creating a new table picks it up without quitting FileMaker.
+Data fields are `dN`.
 
-The root is <FMDefaultFields version="2.1.0.0" Source="19.0.1" locale="English"> and the fields sit in <ObjectList membercount="200">. Each field has an id.
+| Names | Role |
+| --- | --- |
+| `t0` | Constant `1`. Every table. |
+| `tN` | The table, and that table's primary key. The same name on another table is the foreign key. |
+| `d1`–`d5` | Creation date, time, timestamp, name, account. |
+| `d6`–`d10` | Modification date, time, timestamp, name, account. |
+| `d11`–`d20` | Internal and layout helpers. Not business data. |
+| `d21` | Focus. The field that says what a row is. |
+| `d22`… | Supporting data, allocated in order. |
 
-add comments using standard html comment tags
+`d21` and up is how you see what a table is about without reading a legend.
 
-spaces don't matter
+## Two field sets
 
-TagList equal to "1" will put the field on the layout. 
+**The file in this repository** is the 1.22 set, wrapped so FileMaker 19 and later will load it. `FMDefaultFields.xml` holds 200 fields, `t0` through `d77log`. Each column has a `*log` twin. `t1` through `t21` are present on every new table, and you enable the one whose name matches the table. Comments carry the meaning. The root is `<FMDefaultFields version="2.1.0.0" Source="19.0.1" locale="English">`, with the fields in `<ObjectList membercount="200">`. Each field has an `id`.
 
-indexLanguage="English" can be changed to "Default" or "Unicode" or?
+**New work with an agent** uses the narrower 2.0 set. A new entity table gets `t0`, its own primary key, the foreign keys that table actually stores, `d1`–`d10`, and `d21`. A log twin is added only when the change asks for one. `d0` (a constant `"X"`) is optional. Putting all 200 fields on every new table follows the XML file. It does not follow 2.0. If Manage Database and the agent are meant to produce the same table, this XML and the standards text have to name the same set.
 
-You can leave off whole tags such as "Validation" it will simply  take the defaults.
+## Where the meaning goes
 
-Oh, and my system? It is now trivial to find fields while developing. I admit it does fail for end-user UI. Of course they can't use it for sorts and the like so what you can do is simply add those fields with real names they can understand and then point back to the data in the dX field. Or you could design a UI that protects them from it. 
+The developer name stays `tN` or `dN`. It is not renamed to suit a screen.
 
-There is a lot I'm leaving off but I wanted to get this out. I've spent the past four days only getting my system into DefaultFields.xml. I hope to have time to properly document. You may use my new system at your own risk. 
+For years the visible label was the field comment, shown with `FieldComment(Get(FileName); GetFieldName(Self))`. That still works. Credit to the HomeBase blog for the pattern.
 
-The FMDefaultFields.xml can be found here: ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git
+FileMaker Pro 26.0.1 adds two better places, and neither one is the field name:
 
-Shields up!  - Brian Ginn
+- A DDL field annotation describes what the field is. `GetTableDDL` and natural-language finds use it.
+- Field display names are a JSON object on the field. `FieldDisplayNames` reads it. Reserved keys are `fm_export`, `fm_sort`, `fm_table_view`, and `fm_common`. A key of your own must not start with `fm_`. Layout labels do not pick these up unless a layout calculation calls `FieldDisplayNames`. Table View headers use `fm_table_view`.
 
-+_+_+_+_+_+_+_+_+_+_+_+_+_+
-Introduction video is here: https://vimeo.com/271791959
+The XML in this repository does not set annotations or display names. Comments still carry the meaning there. The FileMaker CLI can set both when it creates a field. See [FMDefaultFields and ADK](FMDefaultFields-and-ADK.md).
+
+## FileMaker Pro
+
+FileMaker 19 and later, including FileMaker Pro 26, load default fields only from a file named exactly `FMDefaultFields.xml`. The FileMaker 17 name `DefaultFields.xml` is ignored. The older `FMDefaultItems` wrapper is ignored.
+
+| Platform | File Pro reads |
+| --- | --- |
+| Mac | `/Users/Shared/FileMaker/Shared/FMDefaultFields.xml` |
+| Windows | `C:\ProgramData\FileMaker\Shared\FMDefaultFields.xml` |
+
+Copy `FMDefaultFields.xml` from this repository to that path. In the file, turn on **Add default fields to newly defined tables** (File > File Options, Schema). For new files, the matching preference is **Add default fields to newly defined tables in new files**. Creating a table in Manage Database picks the shared file up without quitting FileMaker. Import, convert, and dragging a spreadsheet onto FileMaker do not use it.
+
+An invalid shared file falls back to the copy inside the app, `FileMaker Pro.app/Contents/Resources/en.lproj/FMDefaultFields.xml`. That stock file has five fields: `PrimaryKey`, `CreationTimestamp`, `CreatedBy`, `ModificationTimestamp`, and `ModifiedBy`.
+
+A few grammar notes from building the file:
+
+- HTML comments are allowed. Spaces do not matter.
+- A missing section such as `Validation` takes FileMaker's own default.
+- `TagList` of `1` places that field on the layout FileMaker builds with the table. In this file `d21` is the one marked that way.
+- `indexLanguage` can be `English`, `Default`, or `Unicode`.
+
+Claris documents the mechanism here: https://support.claris.com/s/article/Default-Fields?language=en_US
+
+## ADK and the FileMaker CLI
+
+The Agentic Development Kit does not read `FMDefaultFields.xml`. The `filemaker` CLI creates schema with explicit operations. `create:table` makes an empty table and one table occurrence. The file option `useDefaultFields` still tells Manage Database to stamp the shared XML, and the CLI's own help says `create:table` adds none of those fields.
+
+What an agent needs is the convention written as standards, then one `create:field` per field. Before it names a table or a field it runs `adk standards` and follows three layers: ADK's baseline, one optional pack, then `.adk/standards/` in that project. The baseline names a primary key `ID` and four housekeeping fields such as `recCreateTimestamp`. An RST `naming.md` has to state the `tN` and `dN` rules itself, because a file that only renames tables leaves fields on the baseline. An RST `patterns.md` replaces the whole **Creating a table** section with the fields every new table gets.
+
+This repository is not an ADK project. There is no `adk.json` here. The standards files belong in each ADK project, or in one pack installed once and turned on with `adk standards use`.
+
+The full check against ADK 0.18.0, including `duplicate:table` as the way to copy a prepared field set, is in [FMDefaultFields and ADK](FMDefaultFields-and-ADK.md).
+
+## In this repository
+
+- `FMDefaultFields.xml` is the source you copy into the shared folder.
+- `FMDefaultFields-and-ADK.md` is how that file relates to the FileMaker CLI and to ADK standards.
+- A local shortcut named `FileMaker Shared` may point at `/Users/Shared/FileMaker/Shared`. It is listed in `.gitignore` and stays off the remote.
+
+Use the system at your own risk. It is built for a solution you design on purpose, and it is a poor fit for dropping a spreadsheet on FileMaker and keeping those column names.
+
+Brian Ginn
