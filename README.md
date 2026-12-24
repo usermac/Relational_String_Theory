@@ -8,7 +8,7 @@ This repository is the source. The address is `ssh://git@ugreen-nas.tail824f98.t
 
 ## Names
 
-A table is `tN`. Its primary key field has the same name. Table `t4` stores its own id in field `t4`. A child that points at `t4` stores that id in its own field `t4`. The relationship predicate is `tN.tN = tM.tN`. The graph note is where the table's story goes. Key fields are `Get(UUIDNumber)` when you want that. Any other unique value works.
+Tables are created on demand in order (`t1`, `t2`, `t3`, …) with no gaps. A table is `tN`, and its primary key field has the same name. Table `t4` stores its own id in field `t4`. A child that points at `t4` stores that id in its own field `t4`. The relationship predicate is `tN.tN = tM.tN`. Foreign keys are always named after the parent table—never placed in a `dN` field, even on a globals table—and one side of every `tN = tN` link is always that table's own primary key (no FK-to-FK shortcuts between sibling child tables). The graph note is where the table's story goes. Key fields are `Get(UUIDNumber)` when you want that; uncheck *Do not replace existing value* (`overwriteExisting: true`) so `Duplicate Record` mints a fresh UUID. Any other unique value works.
 
 `t0` is a field, not a table. It is a number that auto-enters `1`, on every table, for a constant join.
 
@@ -18,19 +18,19 @@ Data fields are `dN`.
 | --- | --- |
 | `t0` | Constant `1`. Every table. |
 | `tN` | The table, and that table's primary key. The same name on another table is the foreign key. |
-| `d1`–`d5` | Creation date, time, timestamp, name, account. |
-| `d6`–`d10` | Modification date, time, timestamp, name, account. |
-| `d11`–`d20` | Internal and layout helpers. Not business data. |
-| `d21` | Focus. The field that says what a row is. |
-| `d22`… | Supporting data, allocated in order. |
+| `d1`–`d5` | Creation date, time, timestamp, name, account. Mandatory on every data table. |
+| `d6`–`d10` | Modification date, time, timestamp, name, account. Mandatory on every data table. |
+| `d11`–`d20` | Internal and layout helpers. Reserved and skipped at creation; never business data and never foreign keys. |
+| `d21` | Focus. The field that says what a row is. Mandatory on every entity table; creation stops here until more fields are needed. |
+| `d22`… | Supporting data, added on demand in order. |
 
-`d21` and up is how you see what a table is about without reading a legend.
+`d21` and up is how you see what a table is about without reading a legend. Anchor-Buoy table occurrence groups keep consistent `<anchor>_…_<target>_<role>` names at every hop, never overlap boxes on the relationship graph canvas, and use graph notes to tell each table and group's story.
 
 ## Two field sets
 
 **The file in this repository** is the 1.22 set, wrapped so FileMaker 19 and later will load it. `FMDefaultFields.xml` holds 200 fields, `t0` through `d77log`. Each column has a `*log` twin. `t1` through `t21` are present on every new table, and you enable the one whose name matches the table. Comments carry the meaning. The root is `<FMDefaultFields version="2.1.0.0" Source="19.0.1" locale="English">`, with the fields in `<ObjectList membercount="200">`. Each field has an `id`.
 
-**New work with an agent** uses the narrower 2.0 set. A new entity table gets `t0`, its own primary key, the foreign keys that table actually stores, `d1`–`d10`, and `d21`. A log twin is added only when the change asks for one. `d0` (a constant `"X"`) is optional. Putting all 200 fields on every new table follows the XML file. It does not follow 2.0. If Manage Database and the agent are meant to produce the same table, this XML and the standards text have to name the same set.
+**New work with an agent** uses the narrower 2.1 set (see [RST 2.1](RST-2.1.md)). A new data table starts with the 13 baseline fields—`t0`, its own `tN` primary key, `d1`–`d10`, and `d21`—plus only the `tM` foreign keys that table actually stores, skipping `d11`–`d20` until needed and adding `d22` and up only as needed. A log twin is added only when the change asks for one. `d0` (a constant `"X"`) is optional. Putting all 200 fields on every new table follows the XML file. It does not follow 2.1. `FMDefaultFields.xml` remains in this repository as the legacy 1.22 starter for manual work in Manage Database; agentic work with ADK builds tables and fields on demand from `.adk/standards/` instead of pre-populating 200 fields.
 
 ## Where the meaning goes
 
@@ -40,7 +40,7 @@ For years the visible label was the field comment, shown with `FieldComment(Get(
 
 FileMaker Pro 26.0.1 adds two better places, and neither one is the field name:
 
-- A DDL field annotation describes what the field is. `GetTableDDL` and natural-language finds use it.
+- A DDL field annotation describes what the field is. `GetTableDDL` and natural-language finds use it. In FileMaker 26, once any field in a table has an annotation, `GetTableDDL` omits fields in that table that lack one, so every field on the table gets an annotation.
 - Field display names are a JSON object on the field. `FieldDisplayNames` reads it. Reserved keys are `fm_export`, `fm_sort`, `fm_table_view`, and `fm_common`. A key of your own must not start with `fm_`. Layout labels do not pick these up unless a layout calculation calls `FieldDisplayNames`. Table View headers use `fm_table_view`.
 
 The XML in this repository does not set annotations or display names. Comments still carry the meaning there. The FileMaker CLI can set both when it creates a field. See [FMDefaultFields and ADK](FMDefaultFields-and-ADK.md).
@@ -79,6 +79,7 @@ The full check against ADK 0.18.0, including `duplicate:table` as the way to cop
 
 ## In this repository
 
+- `RST-2.1.md` is the full RST 2.1 specification: on-demand table and field allocation, the `PK ↔ FK` linking rules, and relationship graph discipline.
 - `FMDefaultFields.xml` is the source you copy into the shared folder.
 - `FMDefaultFields-and-ADK.md` is how that file relates to the FileMaker CLI and to ADK standards.
 - A local shortcut named `FileMaker Shared` may point at `/Users/Shared/FileMaker/Shared`. It is listed in `.gitignore` and stays off the remote.
