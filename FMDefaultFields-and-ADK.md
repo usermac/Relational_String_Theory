@@ -77,7 +77,7 @@ Two CLI paths, both explicit.
 
 `TagList` in the XML (`#_FMI_0`, and `#_FMI_1` on `d21`) maps to the CLI's `tags` array, without the leading `#`. The primary-key mark is `options.primaryKey`, not a tag.
 
-## The 200-field file and RST 2.1
+## The 200-field file and RST 2.2
 
 The live `FMDefaultFields.xml` is the 1.22 set.
 
@@ -91,19 +91,20 @@ The live `FMDefaultFields.xml` is the 1.22 set.
 - `d22` through `d77` are further data fields, each with a log twin.
 - The file does not set field display names or DDL annotations. Comments carry the meaning.
 
-The RST 2.1 rules used with the agent are narrower (see [RST 2.1](RST-2.1.md)).
+The RST 2.2 rules used with the agent are narrower (see [RST 2.2](RST-2.2.md)).
 
-- Tables are created on demand (`t1`, `t2`, … sequentially with no gaps).
-- `t0` (`1`) on every table.
-- Primary key named after the table (`Get(UUIDNumber)` with `overwriteExisting: true`), omitted only on a zero-key global-only session table.
-- Foreign keys added only for parents the table actually links to, always named `tM` (never hidden in `dN`, even on a globals table), and always linked `PK ↔ FK` (no FK-to-FK sibling shortcuts).
-- `d1` through `d10` mandatory on every data table (omitted only on a zero-record global-only session table).
+- Table `t0` (`position: 0`, `0` records, all fields `global: true`) is created first in every greenfield file for Session Globals (starting with `t0::t0 = 1`, adding global `tM` foreign keys and `d21+` session globals on demand).
+- Data tables are created on demand (`t1`, `t2`, … sequentially with no gaps).
+- Field `t0` (`1`) on every table (`global: true` initialized to `1` on `t0`; auto-enter `1` indexed on `t1+`).
+- Primary key named after the table (`Get(UUIDNumber)` with `overwriteExisting: true`) on every data table (`t1+`), omitted on `0`-record global-only `t0`.
+- Foreign keys added only for parents the table actually links to, always named `tM` (never hidden in `dN`, even on `t0`), and always linked `PK ↔ FK` (no FK-to-FK sibling shortcuts).
+- `d1` through `d10` mandatory on every data table (`t1+`; omitted on `0`-record global-only `t0`).
 - `d11` through `d20` reserved for internal and UI helpers and skipped at table creation.
-- `d21` Focus on every entity table; creation stops at `d21` until `d22`, `d23`, … are needed.
+- `d21` Focus mandatory on every data table (`t1+`); creation stops at `d21` until `d22`, `d23`, … are needed.
 - No `*log` field unless the change asks for one.
-- Human meaning goes in non-empty `aiAnnotation` and `displayNames` JSON on every field, graph notes on the relationship graph, or the persistent data store. The developer name stays `tN` or `dN`.
+- Human meaning goes in non-empty `aiAnnotation` and `displayNames` JSON on every field, graph notes on the relationship graph, or the persistent data store (which also holds static, clone-proof app config and UI label packs). The developer name stays `tN` or `dN`.
 
-Putting all 200 fields on every ADK-created table follows the XML and misses 2.1. `FMDefaultFields.xml` stays in this repository as the legacy 1.22 Manage Database file, while ADK projects enforce RST 2.1 through `.adk/standards/naming.md` and `patterns.md`. See [RST 2.1](RST-2.1.md) for the complete specification.
+Putting all 200 fields on every ADK-created table follows the XML and misses 2.2. `FMDefaultFields.xml` stays in this repository as the legacy 1.22 Manage Database file, while ADK projects enforce RST 2.2 through `.adk/standards/naming.md` and `patterns.md`. See [RST 2.2](RST-2.2.md) for the complete specification.
 
 ## Summary
 
