@@ -106,7 +106,7 @@ The full check against ADK 0.18.0, including `duplicate:table` as the way to cop
 ## In this repository
 
 - `RST-2.2.md` is the full RST 2.2 specification: Table `t0` first for Session Globals, on-demand `t1`…`tN` table and field allocation, the `PK ↔ FK` linking rules, Manage Database signposts, pretty-printed `displayNames`, and relationship graph discipline.
-- `rst-filemaker-standards/` + `.claude-plugin/marketplace.json` make this repository an installable ADK standards pack (`pack: "rst"`).
+- `rst-filemaker-standards/` + `.claude-plugin/marketplace.json` make this repository an installable plugin bundling both the ADK standards pack (`pack: "rst"`, `standards/`) and the cross-agent `/rst` skill (`skills/rst/SKILL.md` for Claude Code, Antigravity, and Codex).
 - `FMDefaultFields.xml` is the source you copy into the shared folder.
 - `FMDefaultFields-and-ADK.md` is how that file relates to the FileMaker CLI and to ADK standards.
 - A local shortcut named `FileMaker Shared` may point at `/Users/Shared/FileMaker/Shared`. It is listed in `.gitignore` and stays off the remote.

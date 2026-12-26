@@ -2,16 +2,17 @@
   "author": {
     "name": "Brian Ginn"
   },
-  "description": "Relational String Theory (RST) 2.2 naming and design-pattern conventions for Claris FileMaker. A project applies them by declaring the \"rst\" standards pack.",
+  "description": "Relational String Theory (RST) 2.2 naming, design-pattern standards pack (ADK), and /rst skill for Claris FileMaker. Works standalone via /rst and in ADK projects via `adk standards use rst`.",
   "displayName": "Relational String Theory (RST) 2.2 FileMaker Standards",
   "icon": ".claude-plugin/icon.png",
   "keywords": [
     "filemaker",
+    "claris",
     "standards",
     "rst",
     "relational-string-theory"
   ],
   "license": "MIT",
   "name": "rst-filemaker-standards",
-  "version": "2.2.1"
+  "version": "2.2.2"
 }
