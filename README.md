@@ -4,7 +4,7 @@ Relational String Theory (RST) is a field and table naming convention for Claris
 
 Brian Ginn has used and revised it since 2007. The 2018 write-up, and the introduction video, are here: https://vimeo.com/271791959
 
-This repository is the source. The address is `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`.
+This repository is the source: `https://codeberg.org/usermac/Relational_String_Theory` (local NAS mirror `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`).
 
 ## Names
 
@@ -43,6 +43,8 @@ FileMaker Pro 26.0.1 adds two better places, and neither one is the field name:
 
 - A DDL field annotation describes what the field is. `GetTableDDL` and natural-language finds use it. In FileMaker 26, once any field in a table has an annotation, `GetTableDDL` omits fields in that table that lack one, so every field on the table gets an annotation.
 - Field display names are a JSON object on the field. `FieldDisplayNames` reads it. Reserved keys are `fm_export`, `fm_sort`, `fm_table_view`, and `fm_common`. A key of your own must not start with `fm_`. Layout labels do not pick these up unless a layout calculation calls `FieldDisplayNames`. Table View headers use `fm_table_view`.
+
+To make RST 2.2 immediately discoverable inside Manage Database across all three tabs (without adding fake sentinel fields), put the RST 2.2 + `See Advanced...` + Codeberg URL banner in **Table `t0`'s table comment** (and entity summaries on `t1+` table comments), in **Field `t0`'s field comment** at Row 1 of every table (with short human labels mirrored in `comment` on `d21+` and other fields), and in a **top-left `graphNote` legend** on the Relationship Graph. See [RST 2.2](RST-2.2.md) for the exact templates.
 
 The XML in this repository does not set annotations or display names. Comments still carry the meaning there. The FileMaker CLI can set both when it creates a field. See [FMDefaultFields and ADK](FMDefaultFields-and-ADK.md).
 

@@ -4,7 +4,7 @@ Relational String Theory (RST) is a table, field, and relationship naming conven
 
 The point is simple: a client rename, a typo fix, or a translation into another language never has to touch the thing relationships, scripts, calculations, and AI agents already depend on.
 
-Brian Ginn has used and revised RST since 2007. The 2018 v1.22 write-up and introduction video are at https://vimeo.com/271791959. This repository is the source: `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`.
+Brian Ginn has used and revised RST since 2007. The 2018 v1.22 write-up and introduction video are at https://vimeo.com/271791959. This repository is the source (`https://codeberg.org/usermac/Relational_String_Theory`, local NAS mirror `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`).
 
 **RST 2.0** adapted the convention for FileMaker Pro 26 and Claris's Agentic Development Kit (ADK). **RST 2.1** (December 2026) tightened the linking invariants, relationship graph hygiene, and add-as-needed agentic workflow. **RST 2.2** (December 2026) restores **`t0` as Table #0** (`position: 0`, created first in every greenfield RST file) as the dedicated `0`-record, global-only **Session Globals** table ahead of on-demand entity tables `t1`, `t2`, `t3`, … while keeping `t0 = 1` as Field #1 on every table.
 
@@ -151,10 +151,59 @@ The developer name (`tN`, `dN`) never changes for copy edits. Meaning lives in t
 | Layer | Where It Lives | Purpose |
 | --- | --- | --- |
 | Developer name | Schema (`t0`, `t1`…`tN`, `dN`) | Opaque, permanent identifier used by keys, relationships, scripts, calculations, and agents. |
+| Table comment | `table.description` (Manage Database > Tables `Comment`) | Human entity name and RST 2.2 signpost visible immediately on the Tables tab. |
 | DDL field annotation | `options.aiAnnotation` / SaXML `<Annotation>` | Describes what the field is. Mandatory on **every** field in a table (`t0` included) in FileMaker 26 so `GetTableDDL` never omits un-annotated fields. |
-| Field display names | `options.displayNames` JSON | Labels read by `FieldDisplayNames`. Use Claris-reserved keys (`fm_common`, `fm_export`, `fm_sort`, `fm_table_view`) plus language keys (e.g., `en`, `es`, `de`, `fr`, `zh-CN`, `zh-TW`) with no `fm_` prefix. |
-| Field comment | `comment` | Optional short human summary mirroring the annotation for quick browsing in Manage Database. |
+| Field display names | `options.displayNames` JSON | Labels read by `FieldDisplayNames`. Use Claris-reserved keys (`fm_common`, `fm_export`, `fm_sort`, `fm_table_view`) plus language keys (e.g., `en`, `es`, `de`, `fr`, `zh-CN`, `zh-TW`) with no `fm_` prefix. Format the calculation as readable multiline FileMaker (`Let` + aligned `JSONSetElement` rows), using `\r` line breaks when authoring via `filemaker` CLI or SaXML. |
+| Field comment | `comment` | On Field `t0` (Row 1 of every table), carries the RST 2.2 + `See Advanced...` + repo URL banner. On all other fields, carries a short human summary mirroring `aiAnnotation` for quick browsing in Manage Database. |
+| Relationship Graph notes | `graphNote` | Top-left file-wide RST 2.2 legend banner plus per-table/per-TOG notes explaining entities, cascade-delete buoys, and non-key filter joins. |
 | Persistent Data Store | Reverse-DNS keys (`org.<app>…`) | Clone-proof shared UI labels, translations, app metadata, and configuration—never `dN` names. |
+
+### Manage Database Signposts (All Three Tabs)
+
+Because `t0`, `t1`…`tN`, and `dN` are intentionally opaque, every RST 2.2 file places built-in signposts across all three Manage Database tabs so any developer opening the schema immediately sees the convention and where human labels live—without adding fake sentinel fields (FileMaker's empty `Comment:` input box when no field is selected is the New Field creation form and cannot be pre-populated):
+
+1. **`Tables` tab (`table.description` / Table `Comment` column — visible immediately):**
+   - **Table `t0` (`position: 0`, Row 1):**
+     ```text
+     Session Globals | RST 2.2 — See Fields > Advanced... (click header to toggle) | https://codeberg.org/usermac/Relational_String_Theory
+     ```
+   - **Each data table (`t1`, `t2`, …):**
+     ```text
+     <Entity Name> — RST 2.2 (field labels & JSON in Fields > Advanced...)
+     ```
+2. **`Fields` tab (Field `t0` banner + short mirrored comments + column toggle):**
+   - **Field `t0` (Row 1 of every table, including Table `t0`):**
+     ```text
+     Constant 1 | RST 2.2 — See Advanced... (or click Options/Comments/Advanced header) | https://codeberg.org/usermac/Relational_String_Theory
+     ```
+   - **All other fields (`tN`, `tM`, `d1`–`d10`, `d21+`):** Keep a short human-readable summary in `comment` mirroring `aiAnnotation` so clicking a field or toggling the `Options / Comments / Advanced` column header once to **Comments** gives instant readability, while toggling again to **Advanced** (or clicking **Advanced...**) exposes the authoritative DDL annotation and localized `displayNames` JSON.
+   - **Pretty-formatted `displayNames` calculation (`Advanced... > Customized field names...`):** Format every `options.displayNames` formula as clean multiline FileMaker with 2-space indentation and aligned `JSONSetElement` rows (never an unreadable single-line wall of text). When authoring via the `filemaker` CLI or SaXML, use carriage returns (`\r`, not Unix `\n`) for line breaks:
+     ```filemaker
+     Let (
+       [
+         _es  = Lower ( Trim ( t0::d21 ) ) = "es" ;
+         _lbl = If ( _es ; "Modificado por" ; "Modified By" )
+       ] ;
+       JSONSetElement (
+         "{}" ;
+         [ "en"            ; "Modified By"    ; JSONString ] ;
+         [ "es"            ; "Modificado por" ; JSONString ] ;
+         [ "fm_common"     ; _lbl             ; JSONString ] ;
+         [ "fm_table_view" ; _lbl             ; JSONString ] ;
+         [ "fm_sort"       ; _lbl             ; JSONString ] ;
+         [ "fm_export"     ; _lbl             ; JSONString ]
+       )
+     )
+     ```
+3. **`Relationships` tab (Top-left `graphNote` file legend — visible immediately):**
+   - Place a compact banner note in the top-left corner of the Relationship Graph above your table/TOG notes:
+     ```text
+     RST 2.2 (Relational String Theory)
+     Table/field names (t0, t1..tN, dN) are permanent developer IDs.
+     Human labels & i18n JSON: Manage Database > Fields > Advanced...
+     (Click "Options / Comments / Advanced" column header to toggle)
+     Spec: https://codeberg.org/usermac/Relational_String_Theory
+     ```
 
 ### ADK Standards (`.adk/standards/`)
 
