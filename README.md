@@ -4,7 +4,7 @@ Relational String Theory (RST) is a field and table naming convention for Claris
 
 Brian Ginn has used and revised it since 2007. The 2018 write-up, and the introduction video, are here: https://vimeo.com/271791959
 
-This repository is the source: `https://codeberg.org/usermac/Relational_String_Theory` (local NAS mirror `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`).
+This repository is the source: `https://github.com/usermac/Relational_String_Theory` (Codeberg mirror: `https://codeberg.org/usermac/Relational_String_Theory`, local NAS mirror `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`).
 
 ## Names
 
@@ -76,30 +76,46 @@ The Agentic Development Kit does not read `FMDefaultFields.xml`. The `filemaker`
 
 What an agent needs is the convention written as standards, then one `create:field` per field. Before it names a table or a field it runs `adk standards` and follows three layers: ADK's baseline, one optional pack, then `.adk/standards/` in that project. The baseline names a primary key `ID` and four housekeeping fields such as `recCreateTimestamp`. An RST `naming.md` has to state the `tN` and `dN` rules itself, because a file that only renames tables leaves fields on the baseline. An RST `patterns.md` replaces the whole **Creating a table** section with the fields every new table gets.
 
-This repository is not an ADK project (there is no `adk.json` here), **and it ships an installable ADK standards pack (`rst`)** in `rst-filemaker-standards/`. Install it once on your machine via Claude Code, then declare it in any ADK project:
+This repository is not an ADK project (there is no `adk.json` here), **and it ships an installable plugin & ADK standards pack (`rst`)** in `rst-filemaker-standards/` (bundling both `standards/` for Claris ADK and `skills/rst/SKILL.md` for Claude Code, Google Antigravity, and OpenAI Codex).
+
+### Install in Claude Code & Claris ADK
+
+Install once via Claude Code (using GitHub or the Codeberg mirror):
 
 ```bash
-claude plugin marketplace add https://codeberg.org/usermac/Relational_String_Theory.git
+claude plugin marketplace add https://github.com/usermac/Relational_String_Theory.git
 claude plugin install rst-filemaker-standards@relational-string-theory
 ```
 
-(Or in a Claude Code session: `/plugin install rst-filemaker-standards --marketplace https://codeberg.org/usermac/Relational_String_Theory.git`.)
+(Or in one step inside Claude Code 2.1.275+:)
 
-Then inside any ADK project:
+```text
+/plugin install rst-filemaker-standards --marketplace https://github.com/usermac/Relational_String_Theory.git
+```
+
+Then enable the pack inside any Claris ADK project:
 
 ```bash
 adk standards use rst
 adk standards
 ```
 
-When you release a new version of the pack (bumping `version` in `rst-filemaker-standards/.claude-plugin/plugin.json` and pushing), update your local install with:
+To pull future updates (after bumping `version` in `plugin.json`):
 
 ```bash
 claude plugin marketplace update relational-string-theory
 claude plugin update rst-filemaker-standards@relational-string-theory
 ```
 
-On machines without Claude Code's plugin cache, copy `rst-filemaker-standards/standards/naming.md` and `patterns.md` into the project's `.adk/standards/` directory instead.
+### Install in Google Antigravity (`agy`)
+
+```bash
+agy plugin install https://github.com/usermac/Relational_String_Theory/tree/master/rst-filemaker-standards
+```
+
+### Use in OpenAI Codex or other `SKILL.md` agents
+
+Point your agent at `rst-filemaker-standards/skills/rst/SKILL.md` (or install via `npx codex-marketplace add usermac/Relational_String_Theory/rst-filemaker-standards --plugin`), and on machines without Claude Code's plugin cache copy `rst-filemaker-standards/standards/naming.md` and `patterns.md` into the project's `.adk/standards/` directory.
 
 The full check against ADK 0.18.0, including `duplicate:table` as the way to copy a prepared field set, is in [FMDefaultFields and ADK](FMDefaultFields-and-ADK.md).
 

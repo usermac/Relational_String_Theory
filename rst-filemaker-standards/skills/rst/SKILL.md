@@ -14,7 +14,7 @@ description: >
 
 Opaque, permanent **developer** names (`t0`, `t1`…`tN`, `dN`). Human meaning lives beside the name — in Table comments, FileMaker 26 DDL annotations, pretty-printed display-name JSON, Field comments, Relationship Graph notes, or the Persistent Data Store — never in the field name.
 
-- **Specification & source:** `https://codeberg.org/usermac/Relational_String_Theory` (`RST-2.2.md`, `README.md`, `FMDefaultFields-and-ADK.md`, legacy 1.22 `FMDefaultFields.xml`)
+- **Specification & source:** `https://github.com/usermac/Relational_String_Theory` (Codeberg mirror: `https://codeberg.org/usermac/Relational_String_Theory`) (`RST-2.2.md`, `README.md`, `FMDefaultFields-and-ADK.md`, legacy 1.22 `FMDefaultFields.xml`)
 
 **Legacy XML note:** `FMDefaultFields.xml` (root `FMDefaultFields`, 200 fields; FM 17 used `DefaultFields.xml` / `FMDefaultItems`) is strictly the legacy **RST 1.22** starter file for manual Manage Database work. It is **not** SaXML (never feed it to `FMUpgradeTool`), and ADK's `filemaker` CLI ignores it — **never pre-populate 200 fields in agentic builds**.
 

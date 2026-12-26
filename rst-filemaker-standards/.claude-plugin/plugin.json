@@ -4,7 +4,8 @@
   },
   "description": "Relational String Theory (RST) 2.2 naming, design-pattern standards pack (ADK), and /rst skill for Claris FileMaker. Works standalone via /rst and in ADK projects via `adk standards use rst`.",
   "displayName": "Relational String Theory (RST) 2.2 FileMaker Standards",
-  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://github.com/usermac/Relational_String_Theory",
+  "icon": "assets/icon.png",
   "keywords": [
     "filemaker",
     "claris",
@@ -14,5 +15,6 @@
   ],
   "license": "MIT",
   "name": "rst-filemaker-standards",
-  "version": "2.2.2"
+  "repository": "https://github.com/usermac/Relational_String_Theory",
+  "version": "2.2.3"
 }
