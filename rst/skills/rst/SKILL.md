@@ -18,7 +18,7 @@ Opaque, permanent **developer** names (`t0`, `t1`…`tN`, `dN`). Human meaning l
 
 **Legacy XML note:** `FMDefaultFields.xml` (root `FMDefaultFields`, 200 fields; FM 17 used `DefaultFields.xml` / `FMDefaultItems`) is strictly the legacy **RST 1.22** starter file for manual Manage Database work. It is **not** SaXML (never feed it to `FMUpgradeTool`), and ADK's `filemaker` CLI ignores it — **never pre-populate 200 fields in agentic builds**.
 
-For ADK `filemaker` CLI work, load **`fm-cli`** and resolve **`adk standards`**. To enable the full Claris ADK standards pack (`adk standards use rst`), install `rst-filemaker-standards@relational-string-theory` from the repository marketplace (`claude plugin marketplace add https://github.com/usermac/Relational_String_Theory.git`).
+For ADK `filemaker` CLI work, follow project standards in `.adk/standards/` (or any ADK standards pack the user has already configured).
 
 ## Allocator, Table `t0` First & Data-Table Baseline (13 Mandatory Fields + Needed `tM` FKs)
 
@@ -76,7 +76,7 @@ The model **never invents** `tN` / `dN` / catalog ids / UUIDs. Allocate from the
 
 ## ADK Standards & Other Object Classes
 
-ADK projects enforce RST 2.2 through the **`rst` ADK standards pack** (`adk standards use rst`) or project-local `.adk/standards/`:
+ADK projects enforce RST 2.2 through project-local `.adk/standards/` (or an ADK standards pack configured by the user in `adk.json`):
 - **`naming.md`** — Table `t0` first (`position: 0`, Session Globals), `t1`…`tN` tables, `t0 = 1`, PK/FK rules, `dN` bands, Anchor-Buoy TOs, Manage Database signposts, and FM 26 metadata (`aiAnnotation` + pretty-printed `displayNames` JSON).
 - **`patterns.md`** — Replaces ADK's baseline `## Blank layout` and `## Creating a table` sections in full with Table `t0` first + the 13-field `t1+` baseline + on-demand field rules.
 
