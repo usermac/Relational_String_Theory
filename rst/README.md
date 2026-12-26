@@ -1,6 +1,6 @@
-# Relational String Theory (RST) 2.2 for Claris FileMaker
+# Relational String Theory (RST) 2.2
 
-This plugin provides the **`/rst`** skill for designing, building, and auditing Claris FileMaker solutions using **Relational String Theory (RST) 2.2**.
+An independent, open-source community plugin by Brian Ginn providing the **`/rst`** skill for designing, building, and auditing database schemas with **Relational String Theory (RST) 2.2**. Works with Claris FileMaker (not affiliated with, sponsored by, or endorsed by Claris International Inc.).
 
 ## What It Does
 
@@ -20,7 +20,8 @@ Invoke `/rst` in Claude Code whenever designing, creating, or auditing FileMaker
 
 This plugin consists strictly of local Markdown documentation files (`SKILL.md` and `references/lint.md`). It executes no code, makes no network requests, and collects no user data.
 
-## Specification & License
+## Specification, Affiliation & License
 
 - Full specification: https://github.com/usermac/Relational_String_Theory
+- Author: Brian Ginn (independent community project; not affiliated with or endorsed by Claris International Inc. FileMaker and Claris are trademarks of Claris International Inc.)
 - License: MIT

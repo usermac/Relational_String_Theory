@@ -1,6 +1,6 @@
 # Relational String Theory
 
-Relational String Theory (RST) is a field and table naming convention for Claris FileMaker. Developer names stay short and stable. Human meaning lives beside the name, in a comment, a field annotation, or a display name. The point is that a client rename, a typo, or a subjective label never has to touch the thing scripts, relationships, and agents already use.
+Relational String Theory (RST) is an independent, open-source community field and table naming convention by Brian Ginn that works with Claris FileMaker (not affiliated with, sponsored by, or endorsed by Claris International Inc.). Developer names stay short and stable. Human meaning lives beside the name, in a comment, a field annotation, or a display name. The point is that a client rename, a typo, or a subjective label never has to touch the thing scripts, relationships, and agents already use.
 
 Brian Ginn has used and revised it since 2007. The 2018 write-up, and the introduction video, are here: https://vimeo.com/271791959
 

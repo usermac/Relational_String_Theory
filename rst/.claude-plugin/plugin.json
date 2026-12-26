@@ -1,7 +1,7 @@
 {
   "name": "rst-filemaker",
-  "version": "2.2.5",
-  "description": "Relational String Theory (RST) 2.2 naming, schema, and FileMaker 26 metadata skill (/rst) for Claris FileMaker.",
+  "version": "2.2.6",
+  "description": "Independent community /rst skill for Relational String Theory (RST) 2.2 schema naming and metadata conventions. Works with Claris FileMaker (not affiliated with Claris International Inc.).",
   "author": {
     "name": "Brian Ginn",
     "url": "https://github.com/usermac"
