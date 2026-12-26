@@ -123,7 +123,7 @@ The full check against ADK 0.18.0, including `duplicate:table` as the way to cop
 
 - `RST-2.2.md` is the full RST 2.2 specification: Table `t0` first for Session Globals, on-demand `t1`…`tN` table and field allocation, the `PK ↔ FK` linking rules, Manage Database signposts, pretty-printed `displayNames`, and relationship graph discipline.
 - `rst-filemaker-standards/` + `.claude-plugin/marketplace.json` ship the full Claris ADK standards pack (`pack: "rst"`, `standards/`) plus the `/rst` skill for self-hosted GitHub/Codeberg marketplaces, Google Antigravity, and OpenAI Codex.
-- `rst/` ships the standalone `/rst` Claude Code plugin (`rst-filemaker`) packaged specifically for Anthropic's public Claude Plugin Directory (no ADK-specific `META.json`).
+- `rst/` ships the standalone `/rst` Claude Code plugin (`relational-string-theory`, display name **Relational String Theory (RST)**) packaged specifically for Anthropic's public Claude Plugin Directory (no ADK-specific `META.json`).
 - `FMDefaultFields.xml` is the source you copy into the shared folder.
 - `FMDefaultFields-and-ADK.md` is how that file relates to the FileMaker CLI and to ADK standards.
 - A local shortcut named `FileMaker Shared` may point at `/Users/Shared/FileMaker/Shared`. It is listed in `.gitignore` and stays off the remote.
