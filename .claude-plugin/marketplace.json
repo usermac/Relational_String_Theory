@@ -1,0 +1,15 @@
+{
+  "name": "relational-string-theory",
+  "owner": {
+    "name": "Brian Ginn"
+  },
+  "metadata": {
+    "description": "Relational String Theory (RST) 2.2 standards pack for Claris FileMaker ADK."
+  },
+  "plugins": [
+    {
+      "name": "rst-filemaker-standards",
+      "source": "./rst-filemaker-standards"
+    }
+  ]
+}

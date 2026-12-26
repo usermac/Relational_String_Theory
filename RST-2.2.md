@@ -205,14 +205,16 @@ Because `t0`, `t1`…`tN`, and `dN` are intentionally opaque, every RST 2.2 file
      Spec: https://codeberg.org/usermac/Relational_String_Theory
      ```
 
-### ADK Standards (`.adk/standards/`)
+### ADK Standards (`rst` Pack & `.adk/standards/`)
 
 The `filemaker` CLI does not read `/Users/Shared/FileMaker/Shared/FMDefaultFields.xml`; `create:table` always creates an empty table and one table occurrence.
 
-For ADK projects, put RST 2.2 in `.adk/standards/`:
+This repository ships an installable ADK standards pack (**pack name: `rst`**, plugin `rst-filemaker-standards@relational-string-theory`) containing both files:
 
-- **`naming.md`** — States Table `t0` first (`position: 0`, Session Globals), `t1`…`tN` data tables, primary/foreign key rules, field `t0 = 1`, `dN` bands, Anchor-Buoy TOs, and FileMaker 26 metadata rules.
-- **`patterns.md`** — Replaces ADK's baseline `## Creating a table` section in full so agents create `t0` first and build `t1+` data tables with the RST 2.2 13-field baseline instead of ADK's default `ID` / `recCreateTimestamp` baseline.
+- **`naming.md`** — States Table `t0` first (`position: 0`, Session Globals), `t1`…`tN` data tables, primary/foreign key rules, field `t0 = 1`, `dN` bands, Anchor-Buoy TOs, Manage Database signposts, and FileMaker 26 metadata (`aiAnnotation` + pretty-printed `displayNames` JSON).
+- **`patterns.md`** — Replaces ADK's baseline `## Blank layout` and `## Creating a table` sections in full so agents create `t0` first and build `t1+` data tables with the RST 2.2 13-field baseline instead of ADK's default `ID` / `recCreateTimestamp` baseline.
+
+Install once on a machine with Claude Code (`claude plugin marketplace add https://codeberg.org/usermac/Relational_String_Theory.git` then `claude plugin install rst-filemaker-standards@relational-string-theory`), and enable in any ADK project with `adk standards use rst`. On machines without Claude Code's plugin cache, copy `rst-filemaker-standards/standards/naming.md` and `patterns.md` into the project's `.adk/standards/` directory.
 
 `FMDefaultFields.xml` remains in this repository as the legacy RST 1.22 starter file for manual Manage Database work. See [README.md](README.md) for the short overview and [FMDefaultFields-and-ADK.md](FMDefaultFields-and-ADK.md) for `FMDefaultFields.xml`, `#_FMI_1` tags, and `duplicate:table`.
 

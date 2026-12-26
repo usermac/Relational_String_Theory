@@ -76,13 +76,37 @@ The Agentic Development Kit does not read `FMDefaultFields.xml`. The `filemaker`
 
 What an agent needs is the convention written as standards, then one `create:field` per field. Before it names a table or a field it runs `adk standards` and follows three layers: ADK's baseline, one optional pack, then `.adk/standards/` in that project. The baseline names a primary key `ID` and four housekeeping fields such as `recCreateTimestamp`. An RST `naming.md` has to state the `tN` and `dN` rules itself, because a file that only renames tables leaves fields on the baseline. An RST `patterns.md` replaces the whole **Creating a table** section with the fields every new table gets.
 
-This repository is not an ADK project. There is no `adk.json` here. The standards files belong in each ADK project, or in one pack installed once and turned on with `adk standards use`.
+This repository is not an ADK project (there is no `adk.json` here), **and it ships an installable ADK standards pack (`rst`)** in `rst-filemaker-standards/`. Install it once on your machine via Claude Code, then declare it in any ADK project:
+
+```bash
+claude plugin marketplace add https://codeberg.org/usermac/Relational_String_Theory.git
+claude plugin install rst-filemaker-standards@relational-string-theory
+```
+
+(Or in a Claude Code session: `/plugin install rst-filemaker-standards --marketplace https://codeberg.org/usermac/Relational_String_Theory.git`.)
+
+Then inside any ADK project:
+
+```bash
+adk standards use rst
+adk standards
+```
+
+When you release a new version of the pack (bumping `version` in `rst-filemaker-standards/.claude-plugin/plugin.json` and pushing), update your local install with:
+
+```bash
+claude plugin marketplace update relational-string-theory
+claude plugin update rst-filemaker-standards@relational-string-theory
+```
+
+On machines without Claude Code's plugin cache, copy `rst-filemaker-standards/standards/naming.md` and `patterns.md` into the project's `.adk/standards/` directory instead.
 
 The full check against ADK 0.18.0, including `duplicate:table` as the way to copy a prepared field set, is in [FMDefaultFields and ADK](FMDefaultFields-and-ADK.md).
 
 ## In this repository
 
-- `RST-2.2.md` is the full RST 2.2 specification: Table `t0` first for Session Globals, on-demand `t1`…`tN` table and field allocation, the `PK ↔ FK` linking rules, and relationship graph discipline.
+- `RST-2.2.md` is the full RST 2.2 specification: Table `t0` first for Session Globals, on-demand `t1`…`tN` table and field allocation, the `PK ↔ FK` linking rules, Manage Database signposts, pretty-printed `displayNames`, and relationship graph discipline.
+- `rst-filemaker-standards/` + `.claude-plugin/marketplace.json` make this repository an installable ADK standards pack (`pack: "rst"`).
 - `FMDefaultFields.xml` is the source you copy into the shared folder.
 - `FMDefaultFields-and-ADK.md` is how that file relates to the FileMaker CLI and to ADK standards.
 - A local shortcut named `FileMaker Shared` may point at `/Users/Shared/FileMaker/Shared`. It is listed in `.gitignore` and stays off the remote.
