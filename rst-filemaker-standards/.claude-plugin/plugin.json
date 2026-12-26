@@ -4,12 +4,14 @@
   },
   "description": "Relational String Theory (RST) 2.2 naming and design-pattern conventions for Claris FileMaker. A project applies them by declaring the \"rst\" standards pack.",
   "displayName": "Relational String Theory (RST) 2.2 FileMaker Standards",
+  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "filemaker",
     "standards",
     "rst",
     "relational-string-theory"
   ],
+  "license": "MIT",
   "name": "rst-filemaker-standards",
-  "version": "2.2.0"
+  "version": "2.2.1"
 }
