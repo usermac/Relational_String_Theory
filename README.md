@@ -78,9 +78,15 @@ What an agent needs is the convention written as standards, then one `create:fie
 
 This repository is not an ADK project (there is no `adk.json` here), **and it ships an installable plugin & ADK standards pack (`rst`)** in `rst-filemaker-standards/` (bundling both `standards/` for Claris ADK and `skills/rst/SKILL.md` for Claude Code, Google Antigravity, and OpenAI Codex).
 
-### Install in Claude Code & Claris ADK
+### Install from the Official Claude Plugin Directory
 
-Install once via Claude Code (using GitHub or the Codeberg mirror):
+**Relational String Theory (RST)** is listed in Anthropic's official Claude Plugin Directory (`/rst` skill):
+
+- https://claude.ai/customize/plugins/id/7646aacd-6a18-4e43-904d-4dca73582be5%40anthropic-plugin-directory?via=directory
+
+### Install the Full Claris ADK Standards Pack (`adk standards use rst`)
+
+For Claris ADK projects (which also require `.claude-plugin/META.json` + `standards/`), install `rst-filemaker-standards` once via Claude Code (using GitHub or the Codeberg mirror):
 
 ```bash
 claude plugin marketplace add https://github.com/usermac/Relational_String_Theory.git
