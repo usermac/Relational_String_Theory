@@ -1,13 +1,15 @@
 ---
 name: rst
 description: >
-  Relational String Theory (RST) 2.2 naming for Claris FileMaker: Table t0 first
-  (position 0, 0-record global-only Session Globals), on-demand t1..tN data
-  tables, t0=1 constant join, strict PK↔FK linking, mandatory 13-field baseline
-  on data tables (t0, tN, d1–d10, d21), reserved skipped d11–d20, Manage Database
-  signposts, pretty-printed displayNames JSON, TOG/canvas/graph-note rules, v26
-  FieldAnnotation/FieldDisplayNames/PDS, and ADK standards + SaXML rules.
-  Use when designing, building, or auditing an RST FileMaker file or running /rst.
+  Independent community Relational String Theory (RST) 2.2 naming convention
+  that works with Claris FileMaker (not affiliated with Claris International Inc.):
+  Table t0 first (position 0, 0-record global-only Session Globals), on-demand
+  t1..tN data tables, t0=1 constant join, strict PK↔FK linking, mandatory
+  13-field baseline on data tables (t0, tN, d1–d10, d21), reserved skipped
+  d11–d20, Manage Database signposts, pretty-printed displayNames JSON,
+  TOG/canvas/graph-note rules, v26 FieldAnnotation/FieldDisplayNames/PDS, and
+  ADK standards + SaXML rules. Use when designing, building, or auditing an RST
+  FileMaker file or running /rst.
 ---
 
 # Relational String Theory 2.2

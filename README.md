@@ -76,17 +76,13 @@ The Agentic Development Kit does not read `FMDefaultFields.xml`. The `filemaker`
 
 What an agent needs is the convention written as standards, then one `create:field` per field. Before it names a table or a field it runs `adk standards` and follows three layers: ADK's baseline, one optional pack, then `.adk/standards/` in that project. The baseline names a primary key `ID` and four housekeeping fields such as `recCreateTimestamp`. An RST `naming.md` has to state the `tN` and `dN` rules itself, because a file that only renames tables leaves fields on the baseline. An RST `patterns.md` replaces the whole **Creating a table** section with the fields every new table gets.
 
-This repository is not an ADK project (there is no `adk.json` here), **and it ships an installable plugin & ADK standards pack (`rst`)** in `rst-filemaker-standards/` (bundling both `standards/` for Claris ADK and `skills/rst/SKILL.md` for Claude Code, Google Antigravity, and OpenAI Codex).
+This repository is not an ADK project (there is no `adk.json` here), **and it ships one unified plugin in `rst-filemaker-standards/`** containing both the Claris ADK standards pack (`standards/`) and the portable `/rst` skill (`skills/rst/SKILL.md`).
 
-### Install from the Official Claude Plugin Directory
+> **How the skill and ADK pack work together (no conflict):** They are read by different systems and never clash. Claris ADK (`adk standards`) reads only `standards/` (`naming.md`, `patterns.md`), while AI agents (Claude Code, Google Antigravity, OpenAI Codex) read `skills/rst/SKILL.md` when `/rst` applies. One install gives you both: `/rst` works everywhere (including non-ADK and SaXML work), and `adk standards use rst` turns on automatic RST enforcement inside any ADK project.
 
-**Relational String Theory (RST)** is listed in Anthropic's official Claude Plugin Directory (`/rst` skill):
+### Install in Claude Code & Claris ADK (`adk standards use rst`)
 
-- https://claude.ai/customize/plugins/id/7646aacd-6a18-4e43-904d-4dca73582be5%40anthropic-plugin-directory?via=directory
-
-### Install the Full Claris ADK Standards Pack (`adk standards use rst`)
-
-For Claris ADK projects (which also require `.claude-plugin/META.json` + `standards/`), install `rst-filemaker-standards` once via Claude Code (using GitHub or the Codeberg mirror):
+Install `rst-filemaker-standards` once via Claude Code (using GitHub or the Codeberg mirror):
 
 ```bash
 claude plugin marketplace add https://github.com/usermac/Relational_String_Theory.git
@@ -128,8 +124,7 @@ The full check against ADK 0.18.0, including `duplicate:table` as the way to cop
 ## In this repository
 
 - `RST-2.2.md` is the full RST 2.2 specification: Table `t0` first for Session Globals, on-demand `t1`…`tN` table and field allocation, the `PK ↔ FK` linking rules, Manage Database signposts, pretty-printed `displayNames`, and relationship graph discipline.
-- `rst-filemaker-standards/` + `.claude-plugin/marketplace.json` ship the full Claris ADK standards pack (`pack: "rst"`, `standards/`) plus the `/rst` skill for self-hosted GitHub/Codeberg marketplaces, Google Antigravity, and OpenAI Codex.
-- `rst/` ships the standalone `/rst` Claude Code plugin (`relational-string-theory`, display name **Relational String Theory (RST)**) packaged specifically for Anthropic's public Claude Plugin Directory (no ADK-specific `META.json`).
+- `rst-filemaker-standards/` + `.claude-plugin/marketplace.json` are the single source of truth for both the Claris ADK standards pack (`pack: "rst"`, `standards/`) and the portable `/rst` skill (`skills/rst/SKILL.md`) for Claude Code, Google Antigravity, and OpenAI Codex.
 - `FMDefaultFields.xml` is the source you copy into the shared folder.
 - `FMDefaultFields-and-ADK.md` is how that file relates to the FileMaker CLI and to ADK standards.
 - A local shortcut named `FileMaker Shared` may point at `/Users/Shared/FileMaker/Shared`. It is listed in `.gitignore` and stays off the remote.

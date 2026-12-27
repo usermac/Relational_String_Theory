@@ -2,8 +2,8 @@
   "author": {
     "name": "Brian Ginn"
   },
-  "description": "Relational String Theory (RST) 2.2 naming, design-pattern standards pack (ADK), and /rst skill for Claris FileMaker. Works standalone via /rst and in ADK projects via `adk standards use rst`.",
-  "displayName": "Relational String Theory (RST) 2.2 FileMaker Standards",
+  "description": "Independent community Relational String Theory (RST) 2.2 ADK standards pack and /rst skill. Works with Claris FileMaker (not affiliated with Claris International Inc.); use via /rst or `adk standards use rst`.",
+  "displayName": "Relational String Theory (RST)",
   "homepage": "https://github.com/usermac/Relational_String_Theory",
   "icon": "assets/icon.png",
   "keywords": [
@@ -16,5 +16,5 @@
   "license": "MIT",
   "name": "rst-filemaker-standards",
   "repository": "https://github.com/usermac/Relational_String_Theory",
-  "version": "2.2.3"
+  "version": "2.2.4"
 }

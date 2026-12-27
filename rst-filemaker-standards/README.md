@@ -8,6 +8,8 @@ An independent, open-source community plugin and Claris ADK standards pack by Br
 - **`skills/rst/SKILL.md` & `skills/rst/references/lint.md`** — Portable `/rst` skill and PR lint assertions for Claude Code, Google Antigravity, and OpenAI Codex.
 - **`assets/icon.png`** — `1024×1024` plugin icon.
 
+`standards/` and `skills/rst/` live side-by-side with zero conflict: Claris ADK (`adk standards`) reads only `standards/`, while AI agents load `skills/rst/SKILL.md` on demand when `/rst` applies.
+
 ## Install
 
 ### Google Antigravity (`agy`)
@@ -33,5 +35,4 @@ npx codex-marketplace add usermac/Relational_String_Theory/rst-filemaker-standar
 ## Specification & License
 
 - Full specification: https://github.com/usermac/Relational_String_Theory
-- Official Claude Plugin Directory listing: https://claude.ai/customize/plugins/id/7646aacd-6a18-4e43-904d-4dca73582be5%40anthropic-plugin-directory?via=directory
 - License: MIT
