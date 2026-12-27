@@ -1,6 +1,6 @@
 # Relational String Theory (RST) 2.2 — Standards Pack & `/rst` Skill
 
-An independent, open-source community plugin and Claris ADK standards pack by Brian Ginn that works with Claris FileMaker (not affiliated with, sponsored by, or endorsed by Claris International Inc.).
+An independent, open-source community plugin and Claris ADK standards pack by Brian Ginn that works with Claris FileMaker ADK (not affiliated with, sponsored by, or endorsed by Claris International Inc.).
 
 ## What's Included
 
