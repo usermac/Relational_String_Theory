@@ -4,7 +4,7 @@ Relational String Theory (RST) is a table, field, and relationship naming conven
 
 The point is simple: a client rename, a typo fix, or a translation into another language never has to touch the thing relationships, scripts, calculations, and AI agents already depend on.
 
-Brian Ginn has used and revised RST since 2007. The 2018 v1.22 write-up and introduction video are at https://vimeo.com/271791959. This repository is the source (`https://codeberg.org/usermac/Relational_String_Theory`, local NAS mirror `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`).
+Brian Ginn has used and revised RST since 2007. The 2018 v1.22 write-up and introduction video are at https://vimeo.com/271791959. This repository is the source (`https://codeberg.org/usermac/Relational_String_Theory`, GitHub mirror: `https://github.com/usermac/Relational_String_Theory`).
 
 **RST 2.0** adapted the convention for FileMaker Pro 26 and Claris's Agentic Development Kit (ADK). **RST 2.1** (December 2026) tightened the linking invariants, relationship graph hygiene, and add-as-needed agentic workflow. **RST 2.2** (December 2026) restores **`t0` as Table #0** (`position: 0`, created first in every greenfield RST file) as the dedicated `0`-record, global-only **Session Globals** table ahead of on-demand entity tables `t1`, `t2`, `t3`, … while keeping `t0 = 1` as Field #1 on every table.
 

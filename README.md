@@ -4,7 +4,7 @@ Relational String Theory (RST) is an independent, open-source community field an
 
 Brian Ginn has used and revised it since 2007. The 2018 write-up, and the introduction video, are here: https://vimeo.com/271791959
 
-This repository is the source: `https://github.com/usermac/Relational_String_Theory` (Codeberg mirror: `https://codeberg.org/usermac/Relational_String_Theory`, local NAS mirror `ssh://git@ugreen-nas.tail824f98.ts.net:2222/usermac/Relational_String_Theory.git`).
+This repository is the source: `https://codeberg.org/usermac/Relational_String_Theory` (GitHub mirror: `https://github.com/usermac/Relational_String_Theory`).
 
 ## Names
 
